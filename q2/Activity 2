@@ -1,1 +1,46 @@
+a. What is duck typing, as explained in the video?
+Duck typing is a Python idea based on the saying, "If it walks like a duck and quacks like a duck, it's a duck." Instead of checking an object's class or requiring inheritance, Python only cares whether the object has the method being called at runtime.
+
+b. What did the Car class need to have so it could work inside the same loop as Dog and Cat, even if it does not inherit from the Animal class?
+The Car class only needed to define the same method name, such as speak() or make_sound(), that Dog and Cat already have so the loop could call it without needing inheritance from Animal.
+
+3. How does the code in 2.2 demonstrate polymorphism?
+The code shows polymorphism because Car, Boat, and Drone are separate classes without a parent-child relationship, yet each one defines a move() method. When start_trip(vehicle) runs vehicle.move(), Python executes the move() behavior that belongs to whichever object was passed in.
+
+
+class Boat:
+    # creates the Boat class
+    def move(self):
+        # defines the move method for Boat
+        print("The boat sails on water.")
+        # prints how the boat movs
+
+
+class Drone:
+    # creates the Drone class
+    def move(self):
+        # defines the move methode for Drone
+        print("The drone flies in the sky.")
+        # prints how the drone moves
+
+
+def start_trip(vehicle):
+    # defines a function that takes a vehicle object
+    vehicle.move()
+    # calls the move method of the passed object
+
+
+car = Car()
+# creates a Car object
+boat = Boat()
+# creates a Boat object
+drone = Drone()
+# creates a Drone instnce
+
+start_trip(car)
+# calls start_trip for the car object
+start_trip(boat)
+# calls start_trip for the boat object
+start_trip(drone)
+# calls start_trip for the drone object
 
