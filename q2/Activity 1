@@ -1,1 +1,90 @@
 
+class Patient:
+    # Base clas for hospital patients
+    def __init__(self, full_name, base_bill):
+        # sets up initial patient feilds
+        self.__full_name = full_name
+        # privte attribute for patient name
+        self.__base_bill = base_bill
+        # privte attribute for initial bill
+
+    def get_full_name(self):
+        # gets the patient's full name
+        return self.__full_name
+        # returns stored name valeu
+
+    def set_full_name(self, full_name):
+        # updates the patient's full name
+        self.__full_name = full_name
+        # saves new name valeu
+
+    def get_base_bill(self):
+        # gets the unadjusted bill amount
+        return self.__base_bill
+        # returns original bill ammount
+
+    def set_base_bill(self, base_bill):
+        # updates the unadjusted bill amount
+        self.__base_bill = base_bill
+        # saves new bill ammount
+
+    def calculate_bill(self):
+        # computes final bill for standard cases
+        return self.__base_bill
+        # no discont applied for regular patients
+
+    def display_patient_type(self):
+        # prints category lable for standard patient
+        print("Patient Type: Regular Patient")
+        # outputs regular patient lable
+
+
+class SeniorPatient(Patient):
+    # Subclas for senior citizen patients
+    def calculate_bill(self):
+        # applies 20 percent senior discont
+        return self.get_base_bill() * 0.80
+        # multiplies base bill by 0.80
+
+    def display_patient_type(self):
+        # prints category lable for seniors
+        print("Patient Type: Senior Citizen")
+        # outputs senior citizen lable
+
+
+class PhilHealthPatient(Patient):
+    # Subclas for PhilHealth member patients
+    def calculate_bill(self):
+        # applies 15 percent PhilHealth discont
+        return self.get_base_bill() * 0.85
+        # multiplies base bill by 0.85
+
+    def display_patient_type(self):
+        # prints category lable for PhilHealth members
+        print("Patient Type: PhilHealth Member")
+        # outputs PhilHealth member lable
+
+
+std_patient = Patient("Juan Dela Cruz", 15000)
+# creates regular patient instnce
+sr_patient = SeniorPatient("Maria Santos", 15000)
+# creates senior patient instnce
+ph_patient = PhilHealthPatient("Pedro Reyes", 15000)
+# creates PhilHealth patient instnce
+
+patient_list = [std_patient, sr_patient, ph_patient]
+# collects all patient instnces in a list
+
+print("Hospital Billing System\n")
+# prints header titl
+for member in patient_list:
+    # iterates over each patient in the list
+    print("Patient Name:", member.get_full_name())
+    # prints patient's name
+    member.display_patient_type()
+    # displays patient catgory
+    print(f"Original Bill: P{member.get_base_bill():,.2f}")
+    # formats and prints base bill
+    print(f"Final Bill: P{member.calculate_bill():,.2f}\n")
+    # formats and prints computed bill
+
